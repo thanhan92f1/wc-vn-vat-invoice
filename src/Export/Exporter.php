@@ -14,6 +14,7 @@ use InvalidArgumentException;
 use WC_Order;
 use WC_Order_Item_Product;
 use WcVnVatInvoice\Fields;
+use WcVnVatInvoice\OrderQuery;
 use WcVnVatInvoice\OrderStore;
 
 /**
@@ -89,24 +90,17 @@ final class Exporter {
 		$start = new DateTimeImmutable( $from . ' 00:00:00', $tz );
 		$end   = new DateTimeImmutable( $to . ' 23:59:59', $tz );
 
-		$result = wc_get_orders(
-			array(
-				'type'         => 'shop_order',
-				'status'       => self::sanitize_statuses( $statuses ),
-				'date_created' => $start->getTimestamp() . '...' . $end->getTimestamp(),
-				'meta_query'   => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-					array(
-						'key'   => OrderStore::META_REQUESTED,
-						'value' => 'yes',
-					),
-				),
-				'orderby'      => 'date',
-				'order'        => 'ASC',
-				'limit'        => $limit,
-				'paged'        => max( 1, $page ),
-				'paginate'     => true,
-			)
+		$args   = array(
+			'type'         => 'shop_order',
+			'status'       => self::sanitize_statuses( $statuses ),
+			'date_created' => $start->getTimestamp() . '...' . $end->getTimestamp(),
+			'orderby'      => 'date',
+			'order'        => 'ASC',
+			'limit'        => $limit,
+			'paged'        => max( 1, $page ),
+			'paginate'     => true,
 		);
+		$result = wc_get_orders( OrderQuery::for_wc_get_orders( $args, 'yes' ) );
 
 		$orders = array();
 		$total  = 0;

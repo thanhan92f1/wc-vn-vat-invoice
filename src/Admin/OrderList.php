@@ -11,6 +11,7 @@ namespace WcVnVatInvoice\Admin;
 
 use WC_Order;
 use WcVnVatInvoice\Fields;
+use WcVnVatInvoice\OrderQuery;
 use WcVnVatInvoice\OrderStore;
 
 /**
@@ -134,33 +135,6 @@ final class OrderList {
 	}
 
 	/**
-	 * Meta query for a filter value, or null for "all orders".
-	 *
-	 * @param string $filter "yes", "no" or "".
-	 * @return array<int|string, mixed>|null
-	 */
-	public static function meta_query( string $filter ): ?array {
-		if ( 'yes' === $filter ) {
-			return array(
-				array(
-					'key'   => OrderStore::META_REQUESTED,
-					'value' => 'yes',
-				),
-			);
-		}
-		if ( 'no' === $filter ) {
-			return array(
-				array(
-					'key'     => OrderStore::META_REQUESTED,
-					'compare' => 'NOT EXISTS',
-				),
-			);
-		}
-
-		return null;
-	}
-
-	/**
 	 * Applies the filter to the HPOS list query.
 	 *
 	 * @param mixed $args wc_get_orders() arguments.
@@ -169,7 +143,7 @@ final class OrderList {
 	public static function filter_hpos_query( $args ): array {
 		$args = is_array( $args ) ? $args : array();
 
-		return self::add_meta_query( $args, self::current_filter() );
+		return OrderQuery::add_meta_query( $args, self::current_filter() );
 	}
 
 	/**
@@ -185,25 +159,7 @@ final class OrderList {
 			return $query_vars;
 		}
 
-		return self::add_meta_query( $query_vars, self::current_filter() );
-	}
-
-	/**
-	 * Adds the meta query for a filter value to query arguments.
-	 *
-	 * @param array<string, mixed> $args   Query arguments.
-	 * @param string               $filter "yes", "no" or "".
-	 * @return array<string, mixed>
-	 */
-	public static function add_meta_query( array $args, string $filter ): array {
-		$meta_query = self::meta_query( $filter );
-		if ( null === $meta_query ) {
-			return $args;
-		}
-		$existing           = isset( $args['meta_query'] ) && is_array( $args['meta_query'] ) ? $args['meta_query'] : array();
-		$args['meta_query'] = array_merge( $existing, $meta_query ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-
-		return $args;
+		return OrderQuery::add_meta_query( $query_vars, self::current_filter() );
 	}
 
 	/**

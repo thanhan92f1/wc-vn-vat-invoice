@@ -61,6 +61,7 @@ final class Plugin {
 			return;
 		}
 
+		OrderQuery::register();
 		ClassicCheckout::register();
 		BlocksCheckout::register();
 		Display::register();

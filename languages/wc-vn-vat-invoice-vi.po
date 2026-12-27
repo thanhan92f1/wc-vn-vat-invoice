@@ -4,6 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wc-vn-vat-invoice 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/thanhan92f1/wc-vn-vat-invoice/issues\n"
+"PO-Revision-Date: 2026-12-28 00:00+0700\n"
+"Last-Translator: Nguyen Thanh An\n"
 "Language-Team: Vietnamese\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
@@ -88,79 +90,79 @@ msgstr "Đã cập nhật thông tin xuất hóa đơn GTGT."
 msgid "VAT invoice request removed."
 msgstr "Đã gỡ yêu cầu xuất hóa đơn GTGT."
 
-#: src/Admin/OrderList.php:57
+#: src/Admin/OrderList.php:58
 msgid "VAT invoice"
 msgstr "Hóa đơn GTGT"
 
-#: src/Admin/OrderList.php:92
+#: src/Admin/OrderList.php:93
 msgid "No invoice requested"
 msgstr "Không yêu cầu hóa đơn"
 
-#: src/Admin/OrderList.php:95
+#: src/Admin/OrderList.php:96
 msgid "Invoice requested"
 msgstr "Có yêu cầu hóa đơn"
 
-#: src/Admin/OrderList.php:215
+#: src/Admin/OrderList.php:171
 msgid "All orders (VAT invoice)"
 msgstr "Tất cả đơn hàng (hóa đơn GTGT)"
 
-#: src/Admin/OrderList.php:216
+#: src/Admin/OrderList.php:172
 msgid "VAT invoice requested"
 msgstr "Có yêu cầu xuất hóa đơn GTGT"
 
-#: src/Admin/OrderList.php:217
+#: src/Admin/OrderList.php:173
 msgid "No VAT invoice requested"
 msgstr "Không yêu cầu xuất hóa đơn GTGT"
 
-#: src/Admin/OrderList.php:219
+#: src/Admin/OrderList.php:175
 msgid "Filter by VAT invoice request"
 msgstr "Lọc theo yêu cầu xuất hóa đơn GTGT"
 
-#: src/Export/Exporter.php:137
+#: src/Export/Exporter.php:131
 msgid "Order ID"
 msgstr "ID đơn hàng"
 
-#: src/Export/Exporter.php:138
+#: src/Export/Exporter.php:132
 msgid "Order number"
 msgstr "Số đơn hàng"
 
-#: src/Export/Exporter.php:139
+#: src/Export/Exporter.php:133
 msgid "Order date"
 msgstr "Ngày đặt hàng"
 
-#: src/Export/Exporter.php:140
+#: src/Export/Exporter.php:134
 msgid "Order status"
 msgstr "Trạng thái đơn hàng"
 
-#: src/Export/Exporter.php:147
+#: src/Export/Exporter.php:141
 msgid "Billing name"
 msgstr "Tên người thanh toán"
 
-#: src/Export/Exporter.php:148
+#: src/Export/Exporter.php:142
 msgid "Billing phone"
 msgstr "Số điện thoại thanh toán"
 
-#: src/Export/Exporter.php:149
+#: src/Export/Exporter.php:143
 msgid "Currency"
 msgstr "Tiền tệ"
 
-#: src/Export/Exporter.php:150
+#: src/Export/Exporter.php:144
 msgid "Total excluding tax"
 msgstr "Tổng chưa thuế"
 
-#: src/Export/Exporter.php:151
+#: src/Export/Exporter.php:145
 msgid "Tax"
 msgstr "Thuế"
 
-#: src/Export/Exporter.php:152
+#: src/Export/Exporter.php:146
 msgid "Total"
 msgstr "Tổng cộng"
 
-#: src/Export/Exporter.php:153
+#: src/Export/Exporter.php:147
 msgid "Payment method"
 msgstr "Phương thức thanh toán"
 
-#: src/Export/Exporter.php:154
+#: src/Export/Exporter.php:148
 msgid "Items"
 msgstr "Sản phẩm"
 
@@ -280,7 +282,7 @@ msgstr "Mã số đơn vị có quan hệ với ngân sách phải gồm 7 chữ
 msgid "The VAT invoice details are not valid."
 msgstr "Thông tin xuất hóa đơn không hợp lệ."
 
-#: src/Plugin.php:85
+#: src/Plugin.php:86
 msgid "VAT Invoice Details for WooCommerce needs WooCommerce to be installed and active."
 msgstr "Thông tin xuất hóa đơn GTGT cho WooCommerce cần cài đặt và kích hoạt WooCommerce."
 

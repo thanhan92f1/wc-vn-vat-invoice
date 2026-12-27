@@ -11,6 +11,7 @@ namespace WcVnVatInvoice\Tests\Integration;
 
 use WcVnVatInvoice\Admin\OrderEditor;
 use WcVnVatInvoice\Admin\OrderList;
+use WcVnVatInvoice\OrderQuery;
 use WcVnVatInvoice\OrderStore;
 
 /**
@@ -160,9 +161,9 @@ final class AdminTest extends TestCase {
 			'return' => 'ids',
 		);
 
-		$yes = wc_get_orders( OrderList::add_meta_query( $base, 'yes' ) );
-		$no  = wc_get_orders( OrderList::add_meta_query( $base, 'no' ) );
-		$all = wc_get_orders( OrderList::add_meta_query( $base, '' ) );
+		$yes = wc_get_orders( OrderQuery::for_wc_get_orders( $base, 'yes' ) );
+		$no  = wc_get_orders( OrderQuery::for_wc_get_orders( $base, 'no' ) );
+		$all = wc_get_orders( OrderQuery::for_wc_get_orders( $base, '' ) );
 
 		$this->assertSame( array( $with->get_id() ), $yes );
 		$this->assertContains( $without->get_id(), $no );
@@ -177,6 +178,6 @@ final class AdminTest extends TestCase {
 		$_GET['vn_vat_invoice'] = 'maybe';
 		$this->assertSame( '', OrderList::current_filter() );
 		$_GET['vn_vat_invoice'] = 'no';
-		$this->assertSame( array( 'meta_query' => OrderList::meta_query( 'no' ) ), OrderList::filter_hpos_query( array() ) );
+		$this->assertSame( array( 'meta_query' => OrderQuery::meta_query( 'no' ) ), OrderList::filter_hpos_query( array() ) );
 	}
 }
