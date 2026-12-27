@@ -1,0 +1,307 @@
+# Vietnamese translation of VAT Invoice Details for WooCommerce (Vietnam).
+# This file is distributed under the same license as the plugin (GPL-2.0-or-later).
+msgid ""
+msgstr ""
+"Project-Id-Version: wc-vn-vat-invoice 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/thanhan92f1/wc-vn-vat-invoice/issues\n"
+"PO-Revision-Date: 2026-12-28 00:00+0700\n"
+"Last-Translator: Nguyen Thanh An\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: wc-vn-vat-invoice\n"
+
+#: wc-vn-vat-invoice.php
+msgid "VAT Invoice Details for WooCommerce (Vietnam)"
+msgstr "Thông tin xuất hóa đơn GTGT cho WooCommerce (Việt Nam)"
+
+#: wc-vn-vat-invoice.php
+msgid "https://github.com/thanhan92f1/wc-vn-vat-invoice"
+msgstr "https://github.com/thanhan92f1/wc-vn-vat-invoice"
+
+#: wc-vn-vat-invoice.php
+msgid "Lets customers request a Vietnamese VAT e-invoice (hóa đơn GTGT) at checkout and collects the buyer details: buyer type, name, tax code (checked with the official check digit), invoice address and e-mail. Works with the classic and block checkout; exports requests as CSV or JSON for your e-invoice software."
+msgstr "Cho phép khách hàng yêu cầu xuất hóa đơn điện tử GTGT khi thanh toán và thu thập thông tin người mua: loại người mua, tên, mã số thuế (kiểm tra bằng chữ số kiểm tra chính thức), địa chỉ và email nhận hóa đơn. Hỗ trợ trang thanh toán cổ điển và dạng khối; xuất danh sách yêu cầu ra CSV hoặc JSON cho phần mềm hóa đơn điện tử của bạn."
+
+#: wc-vn-vat-invoice.php
+msgid "Nguyen Thanh An"
+msgstr "Nguyễn Thành An"
+
+#: wc-vn-vat-invoice.php
+msgid "https://github.com/thanhan92f1"
+msgstr "https://github.com/thanhan92f1"
+
+#: src/Admin/ExportPage.php:41
+msgid "VAT invoice requests"
+msgstr "Yêu cầu xuất hóa đơn GTGT"
+
+#: src/Admin/ExportPage.php:42
+msgid "VAT invoices"
+msgstr "Hóa đơn GTGT"
+
+#: src/Admin/ExportPage.php:61
+msgid "Download the orders whose customers requested a VAT invoice, to issue the invoices in your e-invoice software. This plugin does not issue invoices itself."
+msgstr "Tải về các đơn hàng có yêu cầu xuất hóa đơn GTGT để lập hóa đơn trên phần mềm hóa đơn điện tử của bạn. Plugin này không tự phát hành hóa đơn."
+
+#: src/Admin/ExportPage.php:65
+msgid "Please enter a valid date range (the start date must not be after the end date)."
+msgstr "Vui lòng nhập khoảng ngày hợp lệ (ngày bắt đầu không được sau ngày kết thúc)."
+
+#: src/Admin/ExportPage.php:72
+msgid "From"
+msgstr "Từ ngày"
+
+#: src/Admin/ExportPage.php:74
+msgid "To"
+msgstr "Đến ngày"
+
+#: src/Admin/ExportPage.php:76
+msgid "Order statuses"
+msgstr "Trạng thái đơn hàng"
+
+#: src/Admin/ExportPage.php:82
+msgid "Download CSV"
+msgstr "Tải CSV"
+
+#: src/Admin/ExportPage.php:87
+msgid "The same data is available as JSON for users with the manage_woocommerce capability:"
+msgstr "Dữ liệu này cũng có ở dạng JSON cho người dùng có quyền manage_woocommerce:"
+
+#: src/Admin/ExportPage.php:108
+msgid "Sorry, you are not allowed to export VAT invoice requests."
+msgstr "Bạn không có quyền xuất danh sách yêu cầu xuất hóa đơn GTGT."
+
+#: src/Admin/OrderEditor.php:83
+msgid "The customer requested a VAT invoice"
+msgstr "Khách hàng yêu cầu xuất hóa đơn GTGT"
+
+#: src/Admin/OrderEditor.php:91
+msgid "(not set)"
+msgstr "(chưa chọn)"
+
+#: src/Admin/OrderEditor.php:149
+msgid "VAT invoice details updated."
+msgstr "Đã cập nhật thông tin xuất hóa đơn GTGT."
+
+#: src/Admin/OrderEditor.php:150
+msgid "VAT invoice request removed."
+msgstr "Đã gỡ yêu cầu xuất hóa đơn GTGT."
+
+#: src/Admin/OrderList.php:58
+msgid "VAT invoice"
+msgstr "Hóa đơn GTGT"
+
+#: src/Admin/OrderList.php:93
+msgid "No invoice requested"
+msgstr "Không yêu cầu hóa đơn"
+
+#: src/Admin/OrderList.php:96
+msgid "Invoice requested"
+msgstr "Có yêu cầu hóa đơn"
+
+#: src/Admin/OrderList.php:171
+msgid "All orders (VAT invoice)"
+msgstr "Tất cả đơn hàng (hóa đơn GTGT)"
+
+#: src/Admin/OrderList.php:172
+msgid "VAT invoice requested"
+msgstr "Có yêu cầu xuất hóa đơn GTGT"
+
+#: src/Admin/OrderList.php:173
+msgid "No VAT invoice requested"
+msgstr "Không yêu cầu xuất hóa đơn GTGT"
+
+#: src/Admin/OrderList.php:175
+msgid "Filter by VAT invoice request"
+msgstr "Lọc theo yêu cầu xuất hóa đơn GTGT"
+
+#: src/Export/Exporter.php:131
+msgid "Order ID"
+msgstr "ID đơn hàng"
+
+#: src/Export/Exporter.php:132
+msgid "Order number"
+msgstr "Số đơn hàng"
+
+#: src/Export/Exporter.php:133
+msgid "Order date"
+msgstr "Ngày đặt hàng"
+
+#: src/Export/Exporter.php:134
+msgid "Order status"
+msgstr "Trạng thái đơn hàng"
+
+#: src/Export/Exporter.php:141
+msgid "Billing name"
+msgstr "Tên người thanh toán"
+
+#: src/Export/Exporter.php:142
+msgid "Billing phone"
+msgstr "Số điện thoại thanh toán"
+
+#: src/Export/Exporter.php:143
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#: src/Export/Exporter.php:144
+msgid "Total excluding tax"
+msgstr "Tổng chưa thuế"
+
+#: src/Export/Exporter.php:145
+msgid "Tax"
+msgstr "Thuế"
+
+#: src/Export/Exporter.php:146
+msgid "Total"
+msgstr "Tổng cộng"
+
+#: src/Export/Exporter.php:147
+msgid "Payment method"
+msgstr "Phương thức thanh toán"
+
+#: src/Export/Exporter.php:148
+msgid "Items"
+msgstr "Sản phẩm"
+
+#: src/Fields.php:21
+msgid "Request a VAT invoice"
+msgstr "Xuất hóa đơn công ty"
+
+#: src/Fields.php:28
+msgid "Save these invoice details for my next orders"
+msgstr "Lưu thông tin xuất hóa đơn cho các lần mua sau"
+
+#: src/Fields.php:35
+msgid "VAT invoice details"
+msgstr "Thông tin xuất hóa đơn"
+
+#: src/Fields.php:45
+msgid "Buyer type"
+msgstr "Loại người mua"
+
+#: src/Fields.php:46
+msgid "Company or buyer name"
+msgstr "Tên công ty / người mua"
+
+#: src/Fields.php:47
+msgid "Tax code"
+msgstr "Mã số thuế"
+
+#: src/Fields.php:48
+msgid "Invoice address"
+msgstr "Địa chỉ xuất hóa đơn"
+
+#: src/Fields.php:49
+msgid "E-mail for the e-invoice"
+msgstr "Email nhận hóa đơn điện tử"
+
+#: src/Fields.php:50
+msgid "Budget-related unit code"
+msgstr "Mã số đơn vị có quan hệ với ngân sách"
+
+#: src/Fields.php:70
+msgid "10 digits, or 13 digits for a branch (0123456789-001). Individuals and household businesses may enter their 12-digit citizen ID number."
+msgstr "10 chữ số, hoặc 13 chữ số với chi nhánh (0123456789-001). Cá nhân và hộ kinh doanh có thể nhập số định danh cá nhân 12 chữ số (CCCD)."
+
+#: src/Fields.php:71
+msgid "Only for state budget-funded units: the 7-digit budget relation code."
+msgstr "Chỉ dành cho đơn vị sử dụng ngân sách nhà nước: mã quan hệ ngân sách gồm 7 chữ số."
+
+#: src/Fields.php:82
+msgid "Company or organisation"
+msgstr "Doanh nghiệp / tổ chức"
+
+#: src/Fields.php:83
+msgid "Household or individual business"
+msgstr "Hộ, cá nhân kinh doanh"
+
+#: src/Fields.php:84
+msgid "Individual"
+msgstr "Cá nhân"
+
+#: src/Fields.php:105
+msgid "Please choose the buyer type for the VAT invoice."
+msgstr "Vui lòng chọn loại người mua trên hóa đơn."
+
+#: src/Fields.php:107
+msgid "Please enter the company or buyer name for the VAT invoice."
+msgstr "Vui lòng nhập tên công ty hoặc người mua trên hóa đơn."
+
+#: src/Fields.php:109
+msgid "The company or buyer name for the VAT invoice is too long."
+msgstr "Tên công ty hoặc người mua trên hóa đơn quá dài."
+
+#: src/Fields.php:111
+msgid "Please enter the tax code for the VAT invoice."
+msgstr "Vui lòng nhập mã số thuế để xuất hóa đơn."
+
+#: src/Fields.php:113
+msgid "The tax code must have 10 digits, or 13 digits for a branch (0123456789-001)."
+msgstr "Mã số thuế phải gồm 10 chữ số, hoặc 13 chữ số với chi nhánh (0123456789-001)."
+
+#: src/Fields.php:115
+msgid "Enter a 10-digit or 13-digit tax code, or a 12-digit citizen ID number."
+msgstr "Nhập mã số thuế 10 hoặc 13 chữ số, hoặc số định danh cá nhân 12 chữ số."
+
+#: src/Fields.php:117
+msgid "The tax code is not valid: please check the digits."
+msgstr "Mã số thuế không hợp lệ, vui lòng kiểm tra lại các chữ số."
+
+#: src/Fields.php:119
+msgid "A company needs its 10-digit or 13-digit tax code, not a citizen ID number."
+msgstr "Doanh nghiệp cần nhập mã số thuế 10 hoặc 13 chữ số, không dùng số CCCD."
+
+#: src/Fields.php:121
+msgid "The citizen ID number is not valid."
+msgstr "Số định danh cá nhân (CCCD) không hợp lệ."
+
+#: src/Fields.php:123
+msgid "Please enter the address for the VAT invoice."
+msgstr "Vui lòng nhập địa chỉ xuất hóa đơn."
+
+#: src/Fields.php:125
+msgid "The address for the VAT invoice is too long."
+msgstr "Địa chỉ xuất hóa đơn quá dài."
+
+#: src/Fields.php:127
+msgid "Please enter the e-mail address that will receive the e-invoice."
+msgstr "Vui lòng nhập email nhận hóa đơn điện tử."
+
+#: src/Fields.php:129
+msgid "The e-mail address for the e-invoice is not valid."
+msgstr "Email nhận hóa đơn điện tử không hợp lệ."
+
+#: src/Fields.php:131
+msgid "The budget-related unit code must have 7 digits."
+msgstr "Mã số đơn vị có quan hệ với ngân sách phải gồm 7 chữ số."
+
+#: src/Fields.php:133
+msgid "The VAT invoice details are not valid."
+msgstr "Thông tin xuất hóa đơn không hợp lệ."
+
+#: src/Plugin.php:86
+msgid "VAT Invoice Details for WooCommerce needs WooCommerce to be installed and active."
+msgstr "Thông tin xuất hóa đơn GTGT cho WooCommerce cần cài đặt và kích hoạt WooCommerce."
+
+#: src/Rest/RequestsController.php:70
+msgid "Use the YYYY-MM-DD format."
+msgstr "Dùng định dạng YYYY-MM-DD."
+
+#: src/Rest/RequestsController.php:75
+msgid "First order date (inclusive), YYYY-MM-DD."
+msgstr "Ngày đặt hàng đầu tiên (tính cả ngày này), YYYY-MM-DD."
+
+#: src/Rest/RequestsController.php:76
+msgid "Last order date (inclusive), YYYY-MM-DD."
+msgstr "Ngày đặt hàng cuối cùng (tính cả ngày này), YYYY-MM-DD."
+
+#: src/Rest/RequestsController.php:78
+msgid "Order statuses (default: processing, completed, on-hold)."
+msgstr "Trạng thái đơn hàng (mặc định: processing, completed, on-hold)."
+
+#: src/Rest/RequestsController.php:109
+msgid "Sorry, you are not allowed to list VAT invoice requests."
+msgstr "Bạn không có quyền xem danh sách yêu cầu xuất hóa đơn GTGT."
