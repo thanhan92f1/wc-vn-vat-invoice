@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "wip/**"]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (WPCS + PHPStan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress
+      - run: composer lint
+      - run: composer analyse
+      - name: JavaScript syntax
+        run: node --check assets/js/classic-checkout.js
+
+  unit:
+    name: Unit tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress
+      - run: composer test
+
+  i18n:
+    name: Translations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Install gettext and WP-CLI
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gettext
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o /tmp/wp-cli.phar \
+            https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+      - name: Compile the catalogues
+        run: for po in languages/*.po; do msgfmt --check --statistics -o "${po%.po}.mo" "$po"; done
+      - name: Every string in the code is translated to Vietnamese
+        run: |
+          php /tmp/wp-cli.phar i18n make-pot . /tmp/wc-vn-vat-invoice.pot \
+            --exclude=tests,bin,vendor,build,dist --skip-js
+          msgcmp languages/wc-vn-vat-invoice-vi.po /tmp/wc-vn-vat-invoice.pot
+
+  gitleaks:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO --retry 5 --retry-all-errors --retry-delay 5 \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  ${tarball}" | sha256sum -c -
+          tar -xzf "${tarball}" gitleaks
+      - run: ./gitleaks git --no-banner --redact -v .
+
+  integration:
+    name: Integration (WP ${{ matrix.wp }}, WC ${{ matrix.wc }}, PHP ${{ matrix.php }}, HPOS ${{ matrix.hpos }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { wp: latest, wc: latest, php: '8.4', hpos: '1' }
+          - { wp: latest, wc: latest, php: '8.1', hpos: '0' }
+          # Checkout block fields without conditional visibility (WooCommerce < 9.8).
+          - { wp: '6.5', wc: '9.0.0', php: '8.2', hpos: '1' }
+          # Oldest supported versions ("Requires at least" / "WC requires at least").
+          - { wp: '6.4', wc: '8.0.0', php: '8.1', hpos: '0' }
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      WC_VN_VAT_INVOICE_HPOS: ${{ matrix.hpos }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          extensions: mysqli, gd, mbstring
+          tools: composer:v2
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gettext
+      - run: bin/run-integration-tests.sh ${{ matrix.wp }} ${{ matrix.wc }}
+
+  plugin-zip:
+    name: Build zip and smoke-test it in WordPress
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: mysqli, gd, mbstring
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gettext
+      - run: bin/build-zip.sh
+      - run: bin/smoke-test-zip.sh dist/wc-vn-vat-invoice-*.zip /tmp/wordpress
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-zip
+          path: dist/
+          retention-days: 7

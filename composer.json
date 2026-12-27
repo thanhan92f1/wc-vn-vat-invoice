@@ -1,0 +1,47 @@
+{
+  "name": "thanhan92f1/wc-vn-vat-invoice",
+  "description": "WooCommerce plugin that collects Vietnamese VAT e-invoice (hoa don GTGT) buyer details at checkout.",
+  "type": "wordpress-plugin",
+  "keywords": ["woocommerce", "vietnam", "vat", "e-invoice", "hoa-don-dien-tu", "tax-code", "checkout-fields"],
+  "homepage": "https://github.com/thanhan92f1/wc-vn-vat-invoice",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Nguyen Thanh An",
+      "homepage": "https://github.com/thanhan92f1"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/thanhan92f1/wc-vn-vat-invoice/issues",
+    "source": "https://github.com/thanhan92f1/wc-vn-vat-invoice"
+  },
+  "require": {
+    "php": ">=8.1"
+  },
+  "require-dev": {
+    "php-stubs/woocommerce-stubs": "^10.0 || ^11.0",
+    "phpstan/extension-installer": "^1.4",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^9.6",
+    "szepeviktor/phpstan-wordpress": "^2.0",
+    "wp-coding-standards/wpcs": "^3.1"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "WcVnVatInvoice\\": "src/",
+      "WcVnVatInvoice\\Tests\\Unit\\": "tests/Unit/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint": "phpcs",
+    "analyse": "phpstan analyse --memory-limit=1G",
+    "test": "phpunit -c phpunit.xml.dist"
+  }
+}

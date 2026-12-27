@@ -1,0 +1,11 @@
+parameters:
+  level: 8
+  paths:
+    - wc-vn-vat-invoice.php
+    - uninstall.php
+    - src
+    - tests/Unit
+  scanFiles:
+    - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+    - vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php
+  treatPhpDocTypesAsCertain: false
